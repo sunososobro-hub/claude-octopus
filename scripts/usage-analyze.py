@@ -887,7 +887,7 @@ def _entry_fee_now():
     if not calls:
         return None, None
     first = calls[0]
-    fee = first["input"] + first["cache_write"]
+    fee = first["input"] + first["cache_write"] + first["cache_read"]
     return first["model"], fee
 
 def _current_account_id():
@@ -899,6 +899,10 @@ def _current_account_id():
 
 def _entry_fee_key(model):
     return f"{_current_account_id()}:{model}"
+
+def _entry_fee_baseline_key(model):
+    # ":total" keeps old uncached-only baselines from being compared with totals.
+    return _entry_fee_key(model) + ":total"
 
 def _load_entry_fee_baseline():
     if _ENTRY_FEE_FILE.exists():
@@ -912,7 +916,7 @@ def entry_fee_check():
     model, fee = _entry_fee_now()
     if model is None:
         return
-    key = _entry_fee_key(model)
+    key = _entry_fee_baseline_key(model)
     baseline = _load_entry_fee_baseline()
     base = baseline.get(key)
     if base is None:
@@ -933,7 +937,7 @@ def entry_fee_accept():
         print("The current session has no calls yet; cannot set a baseline")
         return
     baseline = _load_entry_fee_baseline()
-    baseline[_entry_fee_key(model)] = fee
+    baseline[_entry_fee_baseline_key(model)] = fee
     _ENTRY_FEE_FILE.parent.mkdir(parents=True, exist_ok=True)
     _ENTRY_FEE_FILE.write_text(json.dumps(baseline, indent=2))
     print(f"✅ New baseline accepted: {model} = {fmt_k(fee)}")
