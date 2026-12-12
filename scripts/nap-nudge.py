@@ -66,7 +66,7 @@ def baseline(first):
     try:
         cj = CLAUDE_DIR / ".claude.json" if os.environ.get("CLAUDE_CONFIG_DIR") else Path.home() / ".claude.json"
         oa = json.loads(cj.read_text(encoding="utf-8")).get("oauthAccount", {})
-        key = f"{oa.get('organizationUuid') or oa.get('accountUuid') or 'unknown'}:{model}"
+        key = f"{oa.get('organizationUuid') or oa.get('accountUuid') or 'unknown'}:{model}:total"
         fee = json.loads((CLAUDE_DIR / "scripts" / "entry-fee-baseline.json").read_text(encoding="utf-8")).get(key)
         if isinstance(fee, (int, float)) and fee > 0:
             return fee
