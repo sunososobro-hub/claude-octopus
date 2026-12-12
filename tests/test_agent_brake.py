@@ -35,7 +35,7 @@ class AgentBrakeTest(unittest.TestCase):
 
     def test_context_limit_denies_even_with_few_steps(self):
         res = self.run_case([turn(1, 20000), turn(1, 100000)])
-        self.assertIn("70k tokens", res["hookSpecificOutput"]["permissionDecisionReason"])
+        self.assertIn("100k tokens", res["hookSpecificOutput"]["permissionDecisionReason"])
         self.assertEqual(res["hookSpecificOutput"]["permissionDecision"], "deny")
 
     def test_handback_tool_is_never_denied(self):
