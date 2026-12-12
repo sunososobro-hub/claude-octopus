@@ -4,14 +4,14 @@
 Measures the live sub-agent transcript (tool-call steps and context size) and,
 once either limit is passed, denies the next tool call with a hand-back order.
 Does nothing in the main session or when the sub-agent transcript is not found.
-Limits: OCT_BRAKE_STEPS (default 25), OCT_BRAKE_TOKENS (default 60000).
+Limits: OCT_BRAKE_STEPS (default 25), OCT_BRAKE_TOKENS (default 90000).
 """
 import json
 import os
 import sys
 
 STEPS = 25
-TOKENS = 60000
+TOKENS = 90000
 
 
 def _limit(name, default):

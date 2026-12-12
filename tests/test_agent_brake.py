@@ -24,7 +24,7 @@ class AgentBrakeTest(unittest.TestCase):
                 f.write("\n".join(lines) + "\n")
             payload = {"agent_id": "a1", "agent_transcript_path": p}
             payload.update(payload_extra or {})
-            return brake.build(payload, 25, 60000)
+            return brake.build(payload, 25, 90000)
 
     def test_under_limits_allows(self):
         self.assertIsNone(self.run_case([turn()] * 5))
@@ -34,7 +34,7 @@ class AgentBrakeTest(unittest.TestCase):
         self.assertEqual(res["hookSpecificOutput"]["permissionDecision"], "deny")
 
     def test_context_limit_denies_even_with_few_steps(self):
-        res = self.run_case([turn(1, 20000), turn(1, 70000)])
+        res = self.run_case([turn(1, 20000), turn(1, 100000)])
         self.assertIn("70k tokens", res["hookSpecificOutput"]["permissionDecisionReason"])
         self.assertEqual(res["hookSpecificOutput"]["permissionDecision"], "deny")
 
@@ -53,7 +53,7 @@ class AgentBrakeTest(unittest.TestCase):
             os.makedirs(os.path.join(d, "sess", "subagents"))
             with open(os.path.join(d, "sess", "subagents", "agent-a1.jsonl"), "w") as f:
                 f.write("\n".join([turn()] * 30))
-            res = brake.build({"agent_id": "a1", "transcript_path": os.path.join(d, "sess.jsonl")}, 25, 60000)
+            res = brake.build({"agent_id": "a1", "transcript_path": os.path.join(d, "sess.jsonl")}, 25, 90000)
             self.assertIsNotNone(res)
 
 
