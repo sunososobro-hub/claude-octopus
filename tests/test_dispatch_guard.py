@@ -64,7 +64,7 @@ class RepoSettingsTest(unittest.TestCase):
                            input=json.dumps({"tool_input": {"prompt": "wait for CI green"}}))
         self.assertEqual(r.returncode, 0)
         p = json.loads(r.stdout)["hookSpecificOutput"]["updatedInput"]["prompt"]
-        self.assertIn("60k tokens", p)
+        self.assertIn("90k tokens", p)
         self.assertIn("25 steps", p)
 
 
